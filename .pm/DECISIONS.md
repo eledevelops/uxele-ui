@@ -10,3 +10,4 @@ Append-only. Format: date, decision, why. Either agent can add entries.
 - 2026-12-04: Tailwind scans only `src/` (`source("../")`). Why: keep notes and docs out of the published CSS.
 - 2026-12-04: Vitest config in `vite.config.ts`, explicit imports, manual `cleanup()`, manual vitest-axe type augmentation. Why: one config; the vitest-axe types target old Vitest.
 - 2026-12-04: Components are taught "I do one, Ele does the next". Why: Ele wants real practice and confidence, not copying.
+- 2026-12-06: Repo is public on GitHub (eledevelops/uxele-ui). Why: portfolio visibility from day one.

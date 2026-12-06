@@ -21,4 +21,4 @@
 - [x] `npm test` passes, including the axe check
 - [x] `npm run typecheck` and `npm run lint` pass
 - [x] Ele did the walkthrough and can explain `peerDependencies` and `exports` in his own words
-- [ ] First commit made (if Ele said yes)
+- [x] First commit made (if Ele said yes)

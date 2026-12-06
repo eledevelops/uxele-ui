@@ -16,3 +16,14 @@ Written by Claude Code at the end of each session (`/wrap-up`). The PM reads it 
 - Font: `theme.css` expects "Inter Tight Variable", but the library doesn't load it (Storybook uses the system font). Should the library ship the font or leave it to the app?
 - Task 002/003 briefs: write them as requirements, not code. Suggested pairing: Button (Claude's worked example) → Icon (Ele builds).
 **Next:** Ele retries step 8 questions 1 and 2 in one sentence each, then tick the walkthrough box, then step 9 (GitHub repo `eledevelops/uxele-ui` + first commit, only if Ele says yes).
+
+## 2026-12-06: Task 001 (finished)
+**Done:** Step 8: walkthrough completed. Step 9: Ele installed the GitHub CLI, made the first commit (`0ca2338`) and created the public repo `eledevelops/uxele-ui` with `gh repo create --push`, all typed himself. All 6 acceptance boxes ticked. Task 001 is complete.
+**Learned:** Ele can now explain `peerDependencies` (npm would otherwise install a second React → "Invalid hook call") and `exports` (`index.js` runs in the browser, `index.d.ts` gives autocomplete and type errors, and the CSS is a separate entry). New: types are removed at build time, so `.d.ts` is the only part of the library developers see. Practiced git and the GitHub CLI: `add`, `status`, `commit` with a Conventional Commits prefix, `gh auth login`, `gh repo create`.
+**Decisions:**
+- The repo is public on GitHub (`eledevelops/uxele-ui`).
+**Blockers:** none.
+**Questions for PM:**
+- Ready for the task 002 brief. Please write it as requirements, not code. Plan: Claude builds Button as the worked example, then Ele builds Icon (003) himself.
+- The two open questions from 2026-12-04 still stand: dark-mode status text contrast, and whether the library ships the Inter Tight font.
+**Next:** Task 002 Button: read `../uxeledev/src/components/Button.jsx`, then build it together as the worked example.
