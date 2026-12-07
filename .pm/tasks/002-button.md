@@ -80,4 +80,4 @@ Figma is already right; `theme.css` is out of date. The Semantic collection's Da
 - [x] All tests pass; `npm run build`, `typecheck` and `lint` pass (no warnings)
 - [x] `dist/index.d.ts` exports Button and its props type
 - [x] Ele can name the 3–4 files a component needs and what each one does
-- [ ] Committed (if Ele says yes)
+- [x] Committed (if Ele says yes)

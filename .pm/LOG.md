@@ -27,3 +27,26 @@ Written by Claude Code at the end of each session (`/wrap-up`). The PM reads it 
 - Ready for the task 002 brief. Please write it as requirements, not code. Plan: Claude builds Button as the worked example, then Ele builds Icon (003) himself.
 - The two open questions from 2026-12-04 still stand: dark-mode status text contrast, and whether the library ships the Inter Tight font.
 **Next:** Task 002 Button: read `../uxeledev/src/components/Button.jsx`, then build it together as the worked example.
+
+## 2026-12-07: Task 002
+**Done:** Button is built, tested, documented and committed (`85fc54a`). All 8 acceptance boxes ticked. Ele typed almost all of it from Claude Code's step-by-step explanations: `src/components/Button/Button.tsx` (solid + gradient, md/lg, disabled, loading with spinner and `aria-busy`), `Button.stories.tsx` (Default, Gradient, Large, Disabled, Loading, LongLabel + autodocs), `Button.test.tsx` (7 tests: default `type="button"`, click, disabled, loading, className/extra props, ref, axe) and the exports in `src/index.ts`. Claude Code built: the dark status fixes and button tokens in `theme.css`, the automatic token page (`Colors.stories.tsx`, reads `theme.css?raw`), the font in Storybook, `jest-dom` in `src/test/setup.ts`, and the dark-mode inversion (step 7). New devDependencies: `@testing-library/user-event`, `@testing-library/jest-dom` (v8, its types already fit Vitest 5). Ele did the VoiceOver check: name + "button" read, Disabled says "dimmed" and leaves the Tab order, Loading says "dimmed" and stays focusable.
+Token names for task 003 (backport to uxeledev):
+- `--text-meta-bold` (1.25rem, line-height 1.5rem, weight 700)
+- `--background-color-button-hover` (#e55a28) and `--background-color-button-pressed` (#cc4a1c), same in both modes
+- NEW: `--background-color-button` (light #111111 / dark #f5f5f5) and `--text-color-on-button` (light #fafafa / dark #111111)
+- Dark status: bg success/error/warning/info #22c55e / #ef4444 / #f59e0b / #3b82f6; muted #052e16 / #450a0a / #451a03 / #172554; text and border #4ade80 / #f87171 / #fbbf24 / #60a5fa
+- `--animate-spin: spin 1s linear infinite` + `@keyframes spin`
+**Learned:** TypeScript for the first time: prop types (`ComponentProps<"button"> & {...}`), union types (`"solid" | "gradient"`), `string[]`, `Record<string, string>`, generics like `MouseEvent<HTMLButtonElement>`, `export type`. React: destructuring with defaults, `...props`, conditional rendering with `&&`, nested ternaries for classes, wrapping `onClick`. Testing: `describe`/`test`, `getByRole` with a name, `vi.fn()`, `userEvent`, `async`/`await`, matchers come from jest-dom. Storybook: meta, `args`, each export = one story. Hard: long code blocks (Ele broke them into chunks to understand them), and placement mistakes (a duplicated paste, a closing `});` too early, `.components` path). Ele said nobody remembers all of this; the goal is knowing the pieces well enough to read the docs. He agreed.
+**Decisions:**
+- Focus = the global coral `:focus-visible` outline (`accent-hover`, ~4.1:1), not Figma's inner 2px `border-accent` (2.7:1 against the page, fails).
+- `lg` size = `px-8 py-4` (Figma only has `md`).
+- Solid button is inverted in dark mode (white button, dark label) with new `bg-button` / `text-on-button` tokens. `bg-foreground` is unchanged, because uxeledev panels use it.
+- Loading keeps the button focusable (`aria-disabled` + `aria-busy`, clicks blocked in the handler); Disabled uses native `disabled`.
+**Blockers:** none.
+**Questions for PM:**
+- Figma's dark Solid button is `#1a1a1a` on `#0a0a0a` (~1.1:1, the shape disappears). Code now inverts it. Please update Figma: add `color/bg-button` and `color/text-on-button` (values above), and set Solid to them.
+- The palette has no named variables for the 400/500/950 steps used by the dark status colors; the values are raw hex in `theme.css`. Add them to Figma's palette so the next export stays in sync?
+- Figma Loading has no spinner; code has one (per the brief). Add it to Figma?
+- Storybook Docs pages don't turn dark (Docs paints its own white background). Single stories do. Theme the Docs page later, or accept it?
+- Task 003 should include the two new `button` / `on-button` tokens, plus everything in the list above.
+**Next:** Task 004 Icon, built by Ele himself: read `../uxeledev/src/components/Icon.jsx` first, then follow the Button pattern (Icon.tsx, Icon.stories.tsx, Icon.test.tsx, export in index.ts). Claude Code gives requirements and hints, not code. (Or 003 first, if the PM wants the backport before Icon.)
