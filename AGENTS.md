@@ -25,6 +25,11 @@ If something in a brief seems wrong or a better approach exists, don't change th
 - **Then ask: "Do you want to code this, or should I build it?"** Ele decides each time. Usually Ele has you write setup, config and boilerplate, and writes new React/TS concepts himself, but always ask. Don't edit project files until Ele answers.
 - **When building, write exactly the explained code.** No extra patterns unless they were explained first; suggest improvements separately.
 - **Review** Ele's code after each step: what works, what to fix and why. At the end of each task: what a senior dev would change.
+- **Write for scanning, not reading.** Ele finds long sentences hard to follow.
+  - Any list of 3+ items → one bullet each. Never string items together in a sentence.
+  - Short sentences. One idea per line.
+  - Lead with the one idea that matters. Stop there.
+  - Give a longer explanation only when Ele asks for it.
 - Ask before guessing what Ele wants. Commit only when Ele says so.
 
 ## Stack

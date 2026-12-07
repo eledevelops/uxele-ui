@@ -71,6 +71,14 @@
   --text-meta--line-height: 1.5rem;
   --text-meta--font-weight: 400;
 
+  --text-meta-bold: 1.25rem; /* 20 / 24 */
+  --text-meta-bold--line-height: 1.5rem;
+  --text-meta-bold--font-weight: 700;
+
+  --text-meta-bold: 1.25rem; /* 20 / 24 */
+  --text-meta-bold--line-height: 1.5rem;
+  --text-meta-bold--font-weight: 700;
+
   --text-body: 1rem; /* 16 / 24 */
   --text-body--line-height: 1.5rem;
   --text-body--font-weight: 400;
@@ -163,6 +171,15 @@
   /* Endless sideways drift (case study image backgrounds): animate-drift */
   --animate-drift: drift 12s linear infinite;
 
+  /* Loading spinner (Button): animate-spin */
+  --animate-spin: spin 1s linear infinite;
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   @keyframes drift {
     from {
       transform: translateX(0);
@@ -238,11 +255,15 @@
   --background-color-warning-muted: #fffbeb;
   --background-color-info: #2563eb;
   --background-color-info-muted: #eff6ff;
+  --background-color-button: #111111; /* solid button: black in light */
+  --background-color-button-hover: #e55a28; /* coral/500, same in both modes */
+  --background-color-button-pressed: #cc4a1c; /* coral/600, same in both modes */
 
   --text-color-foreground: #111111;
   --text-color-muted-foreground: #666666;
   --text-color-disabled: #a3a3a3;
   --text-color-background: #fafafa; /* text on bg-foreground panels */
+  --text-color-on-button: #fafafa; /* text on bg-button */
   --text-color-accent: #cc4a1c;
   --text-color-success: #15803d;
   --text-color-error: #dc2626;
@@ -275,7 +296,7 @@
 
 /* ── Semantic tokens: Dark ────────────────────────────────
    Same names, new values. Classes don't change; the variables do.
-   Status colors have no dark values in Figma yet, so they stay as-is. */
+   Status colors: text/border → 400s, bg → 500s, muted → 950s. */
 .dark {
   --background-color-background: #0a0a0a;
   --background-color-muted: #111111;
@@ -288,18 +309,39 @@
   --background-color-tint: #f5f5f514;
   --background-color-wash: #0a0a0a26;
   --background-color-overlay: #0a0a0a33;
+  --background-color-button: #f5f5f5; /* inverted: white in dark */
 
   --text-color-foreground: #f5f5f5;
   --text-color-muted-foreground: #999999;
   --text-color-disabled: #666666;
   --text-color-background: #f5f5f5;
   --text-color-accent: #ffb08a;
+  --text-color-on-button: #111111;
 
   --border-color-border: #1a1a1a;
   --border-color-divider: #404040;
   --border-color-ring: #404040;
   --border-color-strong: #f5f5f5;
   --border-color-accent: #ff7a4a;
+
+  --background-color-success: #22c55e;
+  --background-color-success-muted: #052e16;
+  --background-color-error: #ef4444;
+  --background-color-error-muted: #450a0a;
+  --background-color-warning: #f59e0b;
+  --background-color-warning-muted: #451a03;
+  --background-color-info: #3b82f6;
+  --background-color-info-muted: #172554;
+
+  --text-color-success: #4ade80;
+  --text-color-error: #f87171;
+  --text-color-warning: #fbbf24;
+  --text-color-info: #60a5fa;
+
+  --border-color-success: #4ade80;
+  --border-color-error: #f87171;
+  --border-color-warning: #fbbf24;
+  --border-color-info: #60a5fa;
 }
 
 @layer base {
