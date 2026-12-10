@@ -4,13 +4,13 @@ Owner: PM (claude.ai chat). Claude Code reads this but doesn't edit it.
 
 **Goal:** a React + TypeScript component library from the uxele.dev design system, accessible, tested, documented in Storybook, published to npm and used by uxele.dev. It ends as a portfolio case study (Problem → How it works → What I learned).
 
-**Status:** M0 done (2026-12-06). M1 in progress: 002 Button.
+**Status:** M1 in progress. 002 Button done (2026-12-07). Next: 003 backport, then 004 Icon.
 
 ## M0 Setup
 - [x] 001 Scaffold: Vite library mode, TypeScript, Tailwind tokens, Storybook, Vitest + axe, git
 
 ## M1 First components (ported from uxeledev)
-- [ ] 002 Button + contrast token fixes: Claude Code builds it as the worked example; sets the pattern for props, types, stories and tests
+- [x] 002 Button + contrast token fixes: Claude Code builds it as the worked example; sets the pattern for props, types, stories and tests
 - [ ] 003 Backport the contrast fixes to uxeledev (live site): Button label, dark status colors
 - [ ] 004 Icon: Ele builds it himself
 - [ ] 005 Field (label, error and valid states, aria-describedby)
@@ -34,5 +34,6 @@ Owner: PM (claude.ai chat). Claude Code reads this but doesn't edit it.
 - [ ] 015 Case study for the portfolio, plus résumé and LinkedIn lines
 
 ## Later (not planned yet)
+- Storybook Docs pages in dark mode (single stories already switch). Fold into 011 Docs.
 - Button animations (Ele wants "awesome" motion on hover, press and loading)
 - Figma variables → tokens pipeline (Style Dictionary) instead of copying theme.css
