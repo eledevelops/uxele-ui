@@ -50,3 +50,40 @@ Token names for task 003 (backport to uxeledev):
 - Storybook Docs pages don't turn dark (Docs paints its own white background). Single stories do. Theme the Docs page later, or accept it?
 - Task 003 should include the two new `button` / `on-button` tokens, plus everything in the list above.
 **Next:** Task 004 Icon, built by Ele himself: read `../uxeledev/src/components/Icon.jsx` first, then follow the Button pattern (Icon.tsx, Icon.stories.tsx, Icon.test.tsx, export in index.ts). Claude Code gives requirements and hints, not code. (Or 003 first, if the PM wants the backport before Icon.)
+
+## 2026-12-09: Task 003
+**Done:** Task 003 is complete, with all 6 boxes ticked. Both repos are pushed (uxeledev `5e321e5`, which deployed the live site; uxele-ui `2940223`).
+- uxele-ui `src/styles/theme.css`: duplicate `meta-bold` removed (Ele). Red, green, amber and blue 400/500/950 palette steps added (Ele, with Claude Code fixing a paste). The 16 dark status tokens now use `var(--color-…)` (Ele started, Claude Code finished).
+- uxeledev `src/theme.css`: replaced with the library's file (Ele, `cp`). The two files are identical.
+- uxeledev `src/components/Button.jsx`: restyled to the library's Gradient look (Ele): coral/500→700, hover layer 600→800, new pressed layer 700→900, white `text-meta-bold` label, library sizes, library disabled look (`disabled:bg-none disabled:bg-muted…`), and the global focus outline.
+- uxeledev `404.html`: the "Back home" link uses the same classes (Ele).
+- uxeledev `Contact.jsx`: removed the unused `mail` import (Ele). Lint now has 0 warnings.
+- Checks:
+  - axe DevTools: 0 issues in light, dark and the form with errors. One exception, the nav glass (see Questions).
+  - Lighthouse accessibility (mobile): 100.
+  - Build and lint pass in both repos.
+  - Dark contrast: error text `red-400` 7.2:1 (was about 4.0), success `green-400` 11.4:1. Button label 3.3:1 at its lightest point (large text).
+**Learned:**
+- 8-digit hex: the last 2 characters are the alpha (`99` = 60%, `d9` = 85%, `f2` = 95%).
+- Blur doesn't change contrast. Only opacity does.
+- How axe DevTools and Lighthouse work: installing axe, reloading tabs after install, Lighthouse Snapshot mode.
+- Each repo reads only its own `theme.css`. Once uxeledev installs `@uxele/ui` (012/014), updates are `npm update` instead of copying.
+- A link that looks like a button stays an `<a>` (WCAG 4.1.2).
+- Hard:
+  - Paste placement: it duplicated 4 palette lines and deleted the hero water colors.
+  - Editing the library's `theme.css` and expecting the website to change. Ele found that one himself.
+  - An "old → new" swap list was confusing. Ele wants finished code blocks to paste.
+**Decisions:**
+- uxeledev Button keeps `enabled:hover:shadow-button` (the hover lift), which the library Button doesn't have.
+- Nav glass contrast is accepted for now (Ele's call). It fails only when dark or light content scrolls behind the 60% glass. 95% opacity fixes it but removes the glass effect.
+**Blockers:** none.
+**Questions for PM:**
+- **Nav glass contrast (WCAG 1.4.3).**
+  - The nav links (`text-muted-foreground` on `bg-glass`, 60%) drop to about 1.9:1 in light mode over dark content, and about 1.8:1 in dark mode over light content.
+  - axe flags it only at some scroll positions.
+  - Ideas that keep the glass: `text-foreground` links, a soft text shadow behind the links, or a nav-only glass token.
+  - Plan it as a task, or accept it as known?
+- **404 page:** it copies the Button classes by hand. Prerender 404 like the homepage so it can use the real Button, maybe during 014?
+- **Body texture tokens** (`--texture-ink`, `:root`/`.dark` blocks) are website-only, but they live in the library's `theme.css`. Keep them so the files stay identical until 014, or remove them from the library?
+- **Hover shadow:** add `shadow-button` on hover to the library's Button so the two match?
+**Next:** Task 004 Icon, built by Ele. First read `../uxeledev/src/components/Icon.jsx` and `src/components/Button/`, then create `src/components/Icon/Icon.tsx`. Claude Code gives requirements and hints only.
