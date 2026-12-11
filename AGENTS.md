@@ -30,6 +30,7 @@ If something in a brief seems wrong or a better approach exists, don't change th
   - Short sentences. One idea per line.
   - Lead with the one idea that matters. Stop there.
   - Give a longer explanation only when Ele asks for it.
+  - Code to paste: give the finished block, ready to paste, and say exactly where it goes. Never an "old → new" swap list.
 - Ask before guessing what Ele wants. Commit only when Ele says so.
 
 ## Stack

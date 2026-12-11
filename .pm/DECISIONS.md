@@ -26,3 +26,5 @@ Append-only. Format: date, decision, why. Either agent can add entries.
 - 2026-12-09: Dark status tokens point at palette primitives (`var(--color-green-400)` etc.), and the 400/500/950 steps were added to the palette in both repos. Why: matches Figma's Primitives, so the next export stays in sync.
 - 2026-12-09: uxeledev's Button keeps the hover shadow (`enabled:hover:shadow-button`), which the library Button doesn't have. Why: Figma's Button Hover defines it, and Ele didn't want it removed.
 - 2026-12-09: Nav glass contrast is accepted for now. Why: it fails only at some scroll positions, and 95% opacity (the opacity that passes) removes the glass effect. Ele's call. It's logged for the PM.
+- 2026-12-10: Library Button gets the hover shadow (`enabled:hover:shadow-button`). Why: Figma's Button Hover defines it; keeps library and site identical.
+- 2026-12-10: Website-only tokens stay in the library `theme.css` until 014, so the two files stay identical and copying stays simple. 014 moves them out and prerenders the 404 page.

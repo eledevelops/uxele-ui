@@ -4,6 +4,11 @@
 **Who does what:** Ele writes all the code. Claude Code gives requirements, hints and reviews. **No code from Claude Code** unless Ele is stuck and asks for it.
 **Read first:** `../uxeledev/src/components/Icon.jsx` and this repo's `src/components/Button/`.
 
+## Warm-up: Button hover shadow (5 minutes)
+- Add the hover lift to the library Button: `enabled:hover:shadow-button`, same as uxeledev.
+- Why: Figma's Button Hover defines it, so the library should match.
+- Ele makes the change. Check it in Storybook, then move on to Icon.
+
 ## Requirements
 
 ### Behavior (same as uxeledev)
@@ -41,8 +46,9 @@
 - uxeledev rule: `Icon` always sets `inline-block`. To hide one, use a variant like `dark:hidden`.
 
 ## Acceptance
-- [ ] `Icon.tsx`, `Icon.stories.tsx`, `Icon.test.tsx` written by Ele; exported from `src/index.ts`
-- [ ] Stories work in light and dark; a11y addon shows 0 violations
-- [ ] All tests pass; build, typecheck and lint pass
-- [ ] Claude Code's review done; Ele fixed what it found
+- [x] Button has the hover shadow, like uxeledev
+- [x] `Icon.tsx`, `Icon.stories.tsx`, `Icon.test.tsx` written by Ele; exported from `src/index.ts`
+- [x] Stories work in light and dark; a11y addon shows 0 violations
+- [x] All tests pass; build, typecheck and lint pass
+- [x] Claude Code's review done; Ele fixed what it found
 - [ ] Committed (if Ele says yes)

@@ -43,13 +43,16 @@ export function Button({
 
   const solidStates = interactive && variant === "solid" ? "hover:bg-button-hover active:bg-button-pressed" : "";
 
+  const shadow = interactive ? "hover:shadow-button" : "";
+
   const classes = [
     "group relative isolate inline-flex items-center justify-center gap-2 overflow-hidden",
     "rounded-lg border border-transparent text-meta-bold whitespace-nowrap",
-    "transition-colors duration-base",
+    "transition duration-base",
     sizes[size],
     look,
     solidStates,
+    shadow,
     className,
   ].join(" ");
 
