@@ -3,6 +3,12 @@
 **Goal:** a consumer's `className` reliably overrides a component's own classes. Today `className="px-2"` sits next to the built-in `px-4`, and CSS order decides which wins.
 **Who does what:** Ele writes it, with a small pattern example first. When Ele asks a question, answer only that question.
 
+## Warm-up: uxele.dev field focus border (5 minutes)
+- `../uxeledev/src/components/Field.jsx` still uses `focus:border-accent` (2.7:1, fails WCAG 1.4.11).
+- Change it to the library's focus classes (`coral-500` border + ring), same as `useField.ts`.
+- Check the contact form on localhost in light and dark.
+- Commit/push only if Ele says so (pushing deploys).
+
 ## Requirements
 - Install `tailwind-merge` (and `clsx` if Claude Code recommends it; say why in one line).
 - `src/lib/cn.ts`: one function, `cn(...classes)`, that joins classes and resolves conflicts (last one wins).
@@ -23,8 +29,9 @@
 - One component test each for Button and TextInput: a `className` override wins
 
 ## Acceptance
-- [ ] `cn()` written by Ele, configured from `theme.css`, with tests
-- [ ] Button, Icon, TextInput, TextArea use it; all existing tests still pass
-- [ ] Storybook unchanged visually, light and dark
-- [ ] Build, typecheck and lint pass
-- [ ] Committed (if Ele says yes)
+- [x] uxele.dev field focus border fixed (pushed only if Ele says yes)
+- [x] `cn()` written by Ele, configured from `theme.css`, with tests
+- [x] Button, Icon, TextInput, TextArea use it; all existing tests still pass
+- [x] Storybook unchanged visually, light and dark
+- [x] Build, typecheck and lint pass
+- [x] Committed (if Ele says yes)

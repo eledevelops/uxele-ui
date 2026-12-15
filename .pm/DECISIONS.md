@@ -50,3 +50,4 @@ Append-only. Format: date, decision, why. Either agent can add entries.
 - 2026-12-15: `aria-describedby` on TextInput and TextArea = the consumer's own ids, then the field's error or valid id (`joinIds`). Why: `{...props}` used to replace the error link, so the error went unread.
 - 2026-12-15: `validMessage` prop (default "Looks good!") on TextInput and TextArea. Why: other wording or languages without forking the component.
 - 2026-12-15: A disabled field dims its label (`text-disabled`). Why: matches Figma's Disabled variant; WCAG 1.4.3 exempts disabled controls.
+- 2026-12-15: uxele.dev field focus border gets the library's coral-500 classes now (warm-up in 006), not in 015. Why: one class, and the live site fails WCAG 1.4.11 until then.

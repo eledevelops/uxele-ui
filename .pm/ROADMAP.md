@@ -4,7 +4,7 @@ Owner: PM (claude.ai chat). Claude Code reads this but doesn't edit it.
 
 **Goal:** a React + TypeScript component library from the uxele.dev design system, accessible, tested, documented in Storybook, published to npm and used by uxele.dev. It ends as a portfolio case study (Problem → How it works → What I learned).
 
-**Status:** M1 in progress. 005 Field almost done (finish list in its brief). Next: 006 tailwind-merge.
+**Status:** M1 in progress. 005 TextInput + TextArea done and live (2026-12-15). Next: 006 `cn()` with tailwind-merge.
 
 ## M0 Setup
 - [x] 001 Scaffold: Vite library mode, TypeScript, Tailwind tokens, Storybook, Vitest + axe, git
@@ -13,7 +13,7 @@ Owner: PM (claude.ai chat). Claude Code reads this but doesn't edit it.
 - [x] 002 Button + contrast token fixes: Claude Code builds it as the worked example; sets the pattern for props, types, stories and tests
 - [x] 003 Backport the contrast fixes to uxeledev (live site): Button label, dark status colors
 - [x] 004 Icon: Ele builds it himself
-- [ ] 005 Field → `TextInput` + `TextArea` (label, error and valid states, aria-describedby)
+- [x] 005 Field → `TextInput` + `TextArea` (label, error and valid states, aria-describedby)
 - [ ] 006 `cn()` helper with tailwind-merge, configured for the custom token names; used by every component
 - [ ] 007 ThemeToggle
 
