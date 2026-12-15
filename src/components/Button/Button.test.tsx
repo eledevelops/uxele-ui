@@ -62,4 +62,10 @@ describe("Button", () => {
     const { container } = render(<Button>Save</Button>);
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  test("className override", () => {
+    render(<Button className="px-2">Send</Button>);
+    expect(screen.getByRole("button", { name: "Send" })).toHaveClass("px-2");
+    expect(screen.getByRole("button", { name: "Send" })).not.toHaveClass("px-6");
+  });
 });

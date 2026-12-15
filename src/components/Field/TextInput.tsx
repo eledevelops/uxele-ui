@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import { FieldShell } from "./FieldShell";
 import { useField, type FieldBaseProps } from "./useField";
+import { cn } from "../../lib/cn";
 
 export type TextInputProps = Omit<ComponentProps<"input">, "id"> & FieldBaseProps;
 
@@ -32,9 +33,8 @@ export function TextInput({
       isValid={field.isValid}
       validId={field.validId}
       validMessage={validMessage}
-      disabled={props.disabled}
-    >
-      <input {...field.controlProps} className={`${field.controlClass} ${className}`} {...props} />
+      disabled={props.disabled}>
+      <input {...field.controlProps} className={cn(field.controlClass, className)} {...props} />
     </FieldShell>
   );
 }

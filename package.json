@@ -52,5 +52,8 @@
     "test": "vitest run",
     "lint": "oxlint",
     "typecheck": "tsc"
+  },
+  "dependencies": {
+    "tailwind-merge": "^3.7.3"
   }
 }

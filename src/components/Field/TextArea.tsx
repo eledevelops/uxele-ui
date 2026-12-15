@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import { FieldShell } from "./FieldShell";
 import { useField, type FieldBaseProps } from "./useField";
-
+import { cn } from "../../lib/cn";
 export type TextAreaProps = Omit<ComponentProps<"textarea">, "id"> & FieldBaseProps;
 
 /**
@@ -33,13 +33,8 @@ export function TextArea({
       validId={field.validId}
       validMessage={validMessage}
       disabled={props.disabled}
-      multiline
-    >
-      <textarea
-        {...field.controlProps}
-        className={`${field.controlClass} resize-none ${className}`}
-        {...props}
-      />
+      multiline>
+      <textarea {...field.controlProps} className={cn(field.controlClass, "resize-none", className)} {...props} />
     </FieldShell>
   );
 }

@@ -93,4 +93,12 @@ describe("TextInput", () => {
     const container = result.container;
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  test("text input override", () => {
+    render(<TextInput label="Email" className="pl-2" />);
+    const input = screen.getByLabelText("Email");
+
+    expect(input).toHaveClass("pl-2");
+    expect(input).not.toHaveClass("pl-4");
+  });
 });

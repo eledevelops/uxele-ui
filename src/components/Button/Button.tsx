@@ -1,4 +1,5 @@
 import type { ComponentProps, MouseEvent } from "react";
+import { cn } from "../../lib/cn";
 
 export type ButtonProps = ComponentProps<"button"> & {
   /** Visual style: `solid` (black, coral on hover) or `gradient` (coral call to action). */
@@ -45,7 +46,7 @@ export function Button({
 
   const shadow = interactive ? "hover:shadow-button" : "";
 
-  const classes = [
+  const classes = cn(
     "group relative isolate inline-flex items-center justify-center gap-2 overflow-hidden",
     "rounded-lg border border-transparent text-meta-bold whitespace-nowrap",
     "transition duration-base",
@@ -54,7 +55,7 @@ export function Button({
     solidStates,
     shadow,
     className,
-  ].join(" ");
+  );
 
   return (
     <button

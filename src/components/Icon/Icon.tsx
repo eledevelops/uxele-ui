@@ -1,3 +1,5 @@
+import { cn } from "../../lib/cn";
+
 export type IconProps = {
   /** This is the source url of the icon to be rendered*/
   src: string;
@@ -29,7 +31,7 @@ export function Icon({ src, label, className = "" }: IconProps) {
       aria-label={label}
       aria-hidden={label ? undefined : "true"}
       role={label ? "img" : undefined}
-      className={`inline-block shrink-0 bg-current forced-colors:bg-[CanvasText] ${className}`}
+      className={cn("inline-block shrink-0 bg-current forced-colors:bg-[CanvasText]", className)}
       style={{
         maskImage: `url("${src}")`,
         maskSize: "contain",
