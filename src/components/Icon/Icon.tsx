@@ -29,7 +29,7 @@ export function Icon({ src, label, className = "" }: IconProps) {
       aria-label={label}
       aria-hidden={label ? undefined : "true"}
       role={label ? "img" : undefined}
-      className={`inline-block shrink-0 bg-current ${className}`}
+      className={`inline-block shrink-0 bg-current forced-colors:bg-[CanvasText] ${className}`}
       style={{
         maskImage: `url("${src}")`,
         maskSize: "contain",

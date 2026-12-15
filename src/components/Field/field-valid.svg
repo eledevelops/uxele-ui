@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <!-- Mask-friendly version of uxeledev's field-valid.svg: the check is cut out of the circle,
+       so it still shows when Icon uses this file as a CSS mask (one color, set by text-*). -->
+  <mask id="check-cut">
+    <rect width="20" height="20" fill="white" />
+    <path d="M6.5 10.3846L8.92308 12.8077L11.2115 10.25L13.5 7.69232" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" />
+  </mask>
+  <circle cx="10" cy="10" r="9.33" fill="black" mask="url(#check-cut)" />
+</svg>
