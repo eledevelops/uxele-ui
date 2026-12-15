@@ -240,3 +240,50 @@ Token names for task 003 (backport to uxeledev):
 - **Focus border on uxeledev.** The site's Field still uses `focus:border-accent` (2.7:1, fails WCAG 1.4.11). The library uses `coral-500` (DECISIONS 2026-12-11). It's a one-class backport. Add it to 015, or do it now?
 - **Practice balance.** Ele wrote very little in 005's finish list. 006 (`cn()`) is planned as Ele-written; keep it that way?
 **Next:** Ele confirms the live contact form border, then ticks the last 005 box. Then start 006: `cn()` with tailwind-merge.
+
+## 2026-12-15: Task 006
+**Done:** `cn()` with tailwind-merge is built, used everywhere and tested. All 6 boxes are ticked. Committed and pushed: uxele-ui `2ce2a3b`, `9b3790c`; uxeledev `724b608` (deploys).
+- Warm-up (Ele): uxeledev `Field.jsx` focus → `focus:border-coral-500 focus:ring-coral-500`. Claude Code committed and pushed it at Ele's request.
+- Ele:
+  - installed `tailwind-merge` and made it external in `vite.config.ts`
+  - `src/lib/cn.ts`: `extendTailwindMerge` with 14 font sizes in `theme.text`, `half` in `theme.spacing` and a `duration` class group (fast/base/slow); `cn(...classes: ClassNameValue[])`
+  - `src/lib/cn.test.ts`: 5 tests
+  - Button, Icon, TextInput and TextArea switched to `cn()`
+  - Button override test
+  - TextInput override test: Claude Code fixed one value (`pl-6` → `pl-4`) at Ele's request
+- Claude Code:
+  - tested plain tailwind-merge against our names first, so the config covers only what it got wrong (sizes were read as colors: `text-meta-bold text-on-button` lost the size)
+  - found the VS Code auto-import cause
+  - ran the break tests
+- **Side effect, a fix:** the Disabled Button now shows its `border-ring` stroke. `border-transparent` used to win by CSS order. Figma's Disabled Button (Solid and Gradient) has the 1px `color/border-ring` stroke, so it now matches.
+- Checks: 35 tests pass; build, typecheck and lint are clean; Storybook is unchanged in light and dark except the Disabled Button border. `dist/index.js` imports tailwind-merge (6.8 kB).
+**Learned:**
+- Wrapping a library function in one helper (`cn`) so the config lives in one place.
+- Rest parameters (`...classes`) vs spreading into a call (`twMerge(...classes)`).
+- `import { x, type Y }`.
+- `extendTailwindMerge`: `theme` for scales, `classGroups` for custom utilities.
+- Testing a plain function: no render, `expect(fn()).toBe(…)`, Received vs Expected.
+- `.not.toHaveClass` proves an override wins. `toHaveClass` alone also passes without `cn`.
+- JSX: the outer `{ }` stays for any JS; `${}` only belongs inside backticks.
+- "Cannot find name" = a missing import.
+- **Hard:** syntax (Ele: "syntax is not my strong suit"):
+  - `cn.ts` took 4 rounds of hints
+  - VS Code auto-imports kept inserting `./../../node_modules/tailwind-merge/src/...` paths
+  - Both override tests first missed or mis-targeted the `.not` check
+  - At the end Ele asked for the finished test code (short on time)
+**Decisions:**
+- No `clsx`: tailwind-merge already joins strings and skips falsy values.
+- `tailwind-merge` is a runtime dependency, kept external in the Vite build.
+- The `cn` config lists only what default tailwind-merge gets wrong: font sizes, `half` spacing, `duration-*`. Colors, shadows and radii already work.
+- The Disabled Button's visible `border-ring` stroke stays (matches Figma).
+**Blockers:** none.
+**Questions for PM:**
+- **Brighter oranges / softer palette.** Ele feels WCAG made the oranges he likes darker and limits light-on-light designs.
+  - Options discussed:
+    - a softer default palette plus a high-contrast theme (OS `prefers-contrast: more` + a visible toggle; WCAG's "conforming alternate version")
+    - or keep AA everywhere for text, form borders and focus, and use soft colors only for decoration
+  - Worth a design task?
+- **Keeping the `cn` config in sync.** Its font-size list is copied from `theme.css` by hand, so a new text style must be added in both places. Generate it later, together with the Style Dictionary idea?
+- **VS Code auto-import.** It suggests tailwind-merge's `src/` paths. A workspace setting (`typescript.preferences.autoImportFileExcludePatterns`) would fix it. Offered; Ele hasn't decided.
+- **Leftovers.** `useField` (`controlClass`) and `FieldShell` (label, checkmark) still join classes with template literals. There's no conflict today; switch them to `cn` for consistency?
+**Next:** `sync` with the PM for 007 ThemeToggle.

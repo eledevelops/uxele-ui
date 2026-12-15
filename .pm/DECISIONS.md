@@ -51,3 +51,7 @@ Append-only. Format: date, decision, why. Either agent can add entries.
 - 2026-12-15: `validMessage` prop (default "Looks good!") on TextInput and TextArea. Why: other wording or languages without forking the component.
 - 2026-12-15: A disabled field dims its label (`text-disabled`). Why: matches Figma's Disabled variant; WCAG 1.4.3 exempts disabled controls.
 - 2026-12-15: uxele.dev field focus border gets the library's coral-500 classes now (warm-up in 006), not in 015. Why: one class, and the live site fails WCAG 1.4.11 until then.
+- 2026-12-15: `cn()` uses only `tailwind-merge`, no `clsx`. Why: tailwind-merge already joins strings and skips falsy values, which is all the components need; one dependency fewer.
+- 2026-12-15: `tailwind-merge` is a runtime `dependency` and stays external in the Vite library build. Why: apps install it once instead of getting a bundled copy (`dist/index.js` stays ~7 kB).
+- 2026-12-15: The `cn` config (`extendTailwindMerge`) adds only what default tailwind-merge gets wrong: the 14 custom font sizes (`theme.text`), the `half` spacing step and the `duration-fast/base/slow` utilities. Why: tested first; without the sizes, `text-meta-bold text-on-button` dropped the size. Colors, shadows and radii already merge correctly.
+- 2026-12-15: The Disabled Button shows its 1px `border-ring` stroke. `cn` lets it win over `border-transparent`, which used to win by CSS order. Why: matches Figma's Disabled Button (Solid and Gradient).
