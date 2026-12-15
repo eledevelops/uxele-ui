@@ -51,4 +51,4 @@
 - [x] Stories work in light and dark; a11y addon shows 0 violations
 - [x] All tests pass; build, typecheck and lint pass
 - [x] Claude Code's review done; Ele fixed what it found
-- [ ] Committed (if Ele says yes)
+- [x] Committed (if Ele says yes)

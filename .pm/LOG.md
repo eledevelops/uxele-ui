@@ -87,3 +87,51 @@ Token names for task 003 (backport to uxeledev):
 - **Body texture tokens** (`--texture-ink`, `:root`/`.dark` blocks) are website-only, but they live in the library's `theme.css`. Keep them so the files stay identical until 014, or remove them from the library?
 - **Hover shadow:** add `shadow-button` on hover to the library's Button so the two match?
 **Next:** Task 004 Icon, built by Ele. First read `../uxeledev/src/components/Icon.jsx` and `src/components/Button/`, then create `src/components/Icon/Icon.tsx`. Claude Code gives requirements and hints only.
+
+## 2026-12-11: Task 004
+**Done:** Icon is built, and Ele wrote all of it. All 6 boxes are ticked. Ele committed it himself (`8397d55`).
+- Warm-up: the library Button gets `hover:shadow-button` through a new `shadow` variable (`interactive ? … : ""`), and `transition-colors` became `transition` so the shadow fades. Ele wrote it; Claude Code showed the final lines after two tries.
+- `src/components/Icon/Icon.tsx`: a `<span>` with a CSS mask and `bg-current`. Props are `src`, `label?` and `className?`, each with JSDoc. Without `label`: `aria-hidden="true"`. With `label`: `role="img"` + `aria-label`.
+- `Icon.stories.tsx`: 4 stories (Default, Colored, WithLabel, Sizes with `render`). The SVGs live in `src/components/Icon/stories-assets/` and are not in the build.
+- `Icon.test.tsx`: 5 tests (decorative, labeled, className, axe ×2). There are 13 tests in total now.
+- `src/index.ts`: exports `Icon` and `type IconProps`.
+- Checks: build, typecheck and lint are clean. The a11y addon shows 0 violations. The stories follow dark mode. VoiceOver says "LinkedIn, image" on WithLabel.
+- Claude Code wrote one piece: the usage example in Icon's JSDoc, at Ele's request.
+**Learned:**
+- **TypeScript:**
+  - a type describes a shape, while `const` creates a value
+  - `ComponentProps<"x">` = all of an element's attributes
+  - `?` makes a prop optional
+  - `export type` is needed under `isolatedModules`
+- **React:**
+  - props come from the attributes where a component is used
+  - a prop (`label`) is not the same as an HTML attribute (`aria-label`)
+  - a ternary can make an attribute conditional, and `undefined` leaves it out
+  - default vs named imports
+  - `() => ( … )` returns implicitly; `{ … }` needs a `return`
+- **Storybook:** `args` are the props; `render` is for custom layouts.
+- **Testing:**
+  - Arrange / Act / Assert
+  - each test is independent and proves one rule
+  - `render()` returns `container`
+  - `screen` vs `container.firstChild`
+  - `getByRole` (throws) vs `queryByRole` (returns null)
+  - `toBeInTheDocument`, `toHaveClass`
+  - a test checks the component's output, not your input. Proved by breaking the component.
+- **Hard:**
+  - Prose instructions that describe code. Ele learns from reading a code example and then writing a similar one.
+  - Icon didn't "repeat" Button: no role and no text, so the tests needed new patterns (`container`).
+  - Five requirements at once. One test per message worked much better.
+  - Ele said the tutoring style matters. "When i read it in code it makes so much sense."
+**Decisions:**
+- Icon takes only `src`, `label` and `className`. No `ComponentProps<"span">` spread.
+- Button's hover shadow uses `interactive`, so no shadow on Disabled or Loading. `transition` replaces `transition-colors`.
+- The story-only SVGs live in `src/components/Icon/stories-assets/`.
+**Blockers:** none.
+**Questions for PM:**
+- **Teaching approach for the next practice component (Field, 005).**
+  - Ele learns best when a new pattern is first shown in code, then repeated by him.
+  - Icon brought new patterns that Button didn't show.
+  - For Field: Claude Code shows each new pattern in a small code example first (`useId`, `aria-describedby`, testing an input with `userEvent.type`), then Ele writes the next one. OK?
+- **Windows High Contrast (forced colors):** the icon is a background color, so it can disappear in that mode. The fix is `forced-colors:bg-[CanvasText]` on Icon. Add it to 010 (accessibility pass) or do it now?
+**Next:** optional: a VoiceOver check on the Default story (the icon should be skipped). Then `sync` with the PM for the 005 Field brief.

@@ -4,7 +4,7 @@ Owner: PM (claude.ai chat). Claude Code reads this but doesn't edit it.
 
 **Goal:** a React + TypeScript component library from the uxele.dev design system, accessible, tested, documented in Storybook, published to npm and used by uxele.dev. It ends as a portfolio case study (Problem → How it works → What I learned).
 
-**Status:** M1 in progress. 003 backport done and live (2026-12-09). Next: 004 Icon.
+**Status:** M1 in progress. 004 Icon done (2026-12-11). Next: 005 Field.
 
 ## M0 Setup
 - [x] 001 Scaffold: Vite library mode, TypeScript, Tailwind tokens, Storybook, Vitest + axe, git
@@ -12,7 +12,7 @@ Owner: PM (claude.ai chat). Claude Code reads this but doesn't edit it.
 ## M1 First components (ported from uxeledev)
 - [x] 002 Button + contrast token fixes: Claude Code builds it as the worked example; sets the pattern for props, types, stories and tests
 - [x] 003 Backport the contrast fixes to uxeledev (live site): Button label, dark status colors
-- [ ] 004 Icon: Ele builds it himself
+- [x] 004 Icon: Ele builds it himself
 - [ ] 005 Field (label, error and valid states, aria-describedby)
 - [ ] 006 ThemeToggle
 

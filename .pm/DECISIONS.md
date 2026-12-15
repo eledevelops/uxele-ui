@@ -28,3 +28,12 @@ Append-only. Format: date, decision, why. Either agent can add entries.
 - 2026-12-09: Nav glass contrast is accepted for now. Why: it fails only at some scroll positions, and 95% opacity (the opacity that passes) removes the glass effect. Ele's call. It's logged for the PM.
 - 2026-12-10: Library Button gets the hover shadow (`enabled:hover:shadow-button`). Why: Figma's Button Hover defines it; keeps library and site identical.
 - 2026-12-10: Website-only tokens stay in the library `theme.css` until 014, so the two files stay identical and copying stays simple. 014 moves them out and prerenders the 404 page.
+- 2026-12-11: Icon's API is only `src`, `label?` and `className?` (no `ComponentProps<"span">` spread). With `label`: `role="img"` + `aria-label`; without: `aria-hidden`. Why: a small API is hard to misuse; this follows the WCAG 1.1.1 pattern for decorative vs meaningful images.
+- 2026-12-11: Button's hover shadow is gated by `interactive` (no shadow when disabled or loading), and `transition` replaces `transition-colors` so the shadow fades. Why: a busy or disabled button shouldn't look clickable.
+- 2026-12-11: The story-only SVGs live in `src/components/Icon/stories-assets/`. Why: only `src/index.ts` exports reach the package, so these stay out of the build.
+- 2026-12-11: Teaching style for practice components: every new pattern is shown first in a small code example, then Ele writes the real one; one requirement per message. Why: Ele learns from reading code, not prose (LOG 2026-12-11).
+- 2026-12-11: Icon gets `forced-colors:bg-[CanvasText]` now (warm-up in 005), not in 010. Why: one line, and it prevents icons vanishing in Windows High Contrast.
+- 2026-12-11: Field's valid checkmark uses the library `Icon` in `text-success`. Why: one icon system; follows the theme. Ele's call.
+- 2026-12-11: Nav glass contrast stays as is (no task). Ele's call.
+- 2026-12-11: Figma synced to code: new Semantic `color/bg-button` (neutral/900 → neutral/100 in Dark) and `color/text-on-button` (neutral/50 → neutral/900), bound to Solid Default/Focus/Loading; both Loading variants have a 16px spinner (270° ring) before the label.
+- 2026-12-11: Field focus uses coral/500 (`focus:border-coral-500` + `focus:ring-coral-500`) in both modes, instead of Figma's `border-accent`. Why: `border-accent` is 2.7:1 on the light page and fails WCAG 1.4.11 (needs 3:1). coral/500 is 3.5:1 light and about 5:1 dark, and keeps the look. Ele's call (option A of three). Figma should follow.
