@@ -46,3 +46,7 @@ Append-only. Format: date, decision, why. Either agent can add entries.
 - 2026-12-15: Field ships as `TextInput` + `TextArea` (no `multiline`). Finish list added to the 005 brief: merge `aria-describedby`, `id` test, `validMessage` prop, dimmed disabled label (Figma), copy `theme.css` to uxeledev.
 - 2026-12-15: New task 006: `cn()` with tailwind-merge, configured for the custom token names. Why: consumer `className` overrides must win, and every later component uses it. Later tasks shift by one.
 - 2026-12-15: Live region for typed errors → 011 (accessibility pass). Custom hook practice → 010 (Hooks).
+- 2026-12-15: Every field error message starts with a hidden `<span className="sr-only">Error:</span>` (space outside the span), and `aria-invalid` stays. Why: VoiceOver + Chrome doesn't announce `aria-invalid` on text inputs, so the error state was silent. The text prefix works in every screen reader (GOV.UK pattern). Ele's call after his VoiceOver check.
+- 2026-12-15: `aria-describedby` on TextInput and TextArea = the consumer's own ids, then the field's error or valid id (`joinIds`). Why: `{...props}` used to replace the error link, so the error went unread.
+- 2026-12-15: `validMessage` prop (default "Looks good!") on TextInput and TextArea. Why: other wording or languages without forking the component.
+- 2026-12-15: A disabled field dims its label (`text-disabled`). Why: matches Figma's Disabled variant; WCAG 1.4.3 exempts disabled controls.

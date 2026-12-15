@@ -207,3 +207,36 @@ Token names for task 003 (backport to uxeledev):
   - `className` conflicts → `tailwind-merge`? This is a library-wide decision.
 - **Figma Disabled variant.** Ele said Figma's disabled and placeholder colors differ. Code copies Button's disabled look, and Figma wasn't read for it. Compare them.
 **Next:** Ele does the VoiceOver check on TextInput → With Error. It should read the label, then "invalid data", then the error. Then decide the review items (fix now, or let the PM plan them). Then `sync` with the PM for 006.
+
+## 2026-12-15: Task 005 (finish list)
+**Done:** Finish items 1–6 are done. 7 of 8 boxes are ticked. Still open: "live contact form border checked" (Ele hasn't confirmed the live site yet).
+- Item 1, VoiceOver (Ele):
+  - Chrome reads "Email … Please enter a valid email" but never "invalid data". DevTools shows `aria-invalid="true"`, so the code is right. This is a VoiceOver + Chrome gap.
+- Claude Code wrote items 2–5, at Ele's request ("you build it" each time):
+  - **Item 2, `aria-describedby` merge:** `joinIds()` in `useField.ts`. A consumer's ids come first, then the error or valid id. TextInput and TextArea pull `"aria-describedby": describedBy` out of the props. Test: the description is "At least 8 characters Error: Too short". A break test fails only this test.
+  - **Item 3:** test that a passed `id` lands on the input and the label still finds it.
+  - **Item 4:** `validMessage` prop, default "Looks good!". Test with a custom message.
+  - **Item 5:** the label gets `text-disabled` when the field is disabled (`FieldShell` gets `disabled`). Test with `toHaveClass`.
+  - **Extra, Ele's call after the VoiceOver result:** a hidden `<span className="sr-only">Error:</span>` before every error message, so every screen reader hears the error state. The space sits outside the span; inside it, the accessible name dropped it ("Error:Please…"). 3 tests updated.
+- **Item 6, uxeledev backport:**
+  - Claude Code copied `theme.css` (only diff: the 2 `--border-color-input` lines) and changed `Field.jsx` to use `border-input` (default state only; the `<hr>` dividers keep `border-border`). uxeledev builds.
+  - Ele committed and pushed it (`62faefb`).
+- Checks: 28 tests pass; typecheck, lint and build are clean. Committed in uxele-ui: `aca1a2a` (feat) and `22124e1` (docs).
+**Learned:**
+- A real screen reader check can find what axe and tests can't. Support for `aria-invalid` depends on the browser and screen reader pair.
+- The `sr-only` pattern: text for screen readers only. Ele: "adding the ERROR with the tailwind class does make it more natural."
+- DevTools → Inspect to check an attribute in the real DOM.
+- `cp` overwrites without asking, so compare the files first.
+- A good break test fails only its own test. Deleting a line that other code needs crashes every test and proves nothing.
+- Hard: not much code by Ele this session. He chose to have Claude Code build items 2–5.
+**Decisions:**
+- A hidden "Error:" prefix on every error message (`sr-only`), next to `aria-invalid`.
+- `aria-describedby` = the consumer's ids + the field's message id, in that order.
+- `validMessage` prop, default "Looks good!".
+- Disabled fields dim their label (`text-disabled`), as in Figma.
+**Blockers:** none.
+**Questions for PM:**
+- **Live check pending.** Ele pushed uxeledev; the "live contact form border checked" box waits for his confirmation.
+- **Focus border on uxeledev.** The site's Field still uses `focus:border-accent` (2.7:1, fails WCAG 1.4.11). The library uses `coral-500` (DECISIONS 2026-12-11). It's a one-class backport. Add it to 015, or do it now?
+- **Practice balance.** Ele wrote very little in 005's finish list. 006 (`cn()`) is planned as Ele-written; keep it that way?
+**Next:** Ele confirms the live contact form border, then ticks the last 005 box. Then start 006: `cn()` with tailwind-merge.

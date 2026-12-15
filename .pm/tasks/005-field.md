@@ -87,5 +87,5 @@ Moved out of this task:
 - [x] All tests pass; build, typecheck and lint pass
 - [x] Finish items 2–5 done, with tests
 - [ ] theme.css copied to uxeledev; live contact form border checked (pushed only if Ele says yes)
-- [ ] Claude Code's review done; Ele fixed what it found
+- [x] Claude Code's review done; Ele fixed what it found
 - [x] Committed (if Ele says yes)
