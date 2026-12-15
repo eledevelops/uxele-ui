@@ -14,7 +14,7 @@ describe("TextArea", () => {
     render(<TextArea label="Message" error="Tell me about your project" />);
     const box = screen.getByLabelText("Message");
     expect(box).toHaveAttribute("aria-invalid", "true");
-    expect(box).toHaveAccessibleDescription("Tell me about your project");
+    expect(box).toHaveAccessibleDescription("Error: Tell me about your project");
   });
 
   test("axe has no violations", async () => {

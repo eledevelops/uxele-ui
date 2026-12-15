@@ -12,6 +12,10 @@ type FieldShellProps = {
   errorId: string;
   isValid: boolean;
   validId: string;
+  /** Text shown under a valid field. */
+  validMessage: string;
+  /** Dims the label to match the disabled control. */
+  disabled?: boolean;
   /** Textarea: the checkmark sits on the first line instead of the vertical center. */
   multiline?: boolean;
   /** The input or textarea. */
@@ -26,12 +30,14 @@ export function FieldShell({
   errorId,
   isValid,
   validId,
+  validMessage,
+  disabled = false,
   multiline = false,
   children,
 }: FieldShellProps) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={inputId} className="text-body">
+      <label htmlFor={inputId} className={`text-body ${disabled ? "text-disabled" : ""}`}>
         {label}
       </label>
       <div className="relative">
@@ -45,12 +51,13 @@ export function FieldShell({
       </div>
       {error && (
         <p id={errorId} className="text-caption text-error">
-          {error}
+          {/* Screen readers hear "Error: …" even where aria-invalid isn't announced (VoiceOver + Chrome). */}
+          <span className="sr-only">Error:</span> {error}
         </p>
       )}
       {isValid && (
         <p id={validId} className={`text-caption text-success ${FADE_IN}`}>
-          Looks good!
+          {validMessage}
         </p>
       )}
     </div>

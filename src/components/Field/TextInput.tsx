@@ -11,8 +11,17 @@ export type TextInputProps = Omit<ComponentProps<"input">, "id"> & FieldBaseProp
  * @example
  * <TextInput label="Email" type="email" name="email" error={errors.email} />
  */
-export function TextInput({ id, label, error, valid, className = "", ...props }: TextInputProps) {
-  const field = useField({ id, error, valid });
+export function TextInput({
+  id,
+  label,
+  error,
+  valid,
+  validMessage = "Looks good!",
+  "aria-describedby": describedBy,
+  className = "",
+  ...props
+}: TextInputProps) {
+  const field = useField({ id, error, valid, describedBy });
 
   return (
     <FieldShell
@@ -22,6 +31,8 @@ export function TextInput({ id, label, error, valid, className = "", ...props }:
       errorId={field.errorId}
       isValid={field.isValid}
       validId={field.validId}
+      validMessage={validMessage}
+      disabled={props.disabled}
     >
       <input {...field.controlProps} className={`${field.controlClass} ${className}`} {...props} />
     </FieldShell>

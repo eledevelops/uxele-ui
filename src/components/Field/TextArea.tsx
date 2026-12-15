@@ -11,8 +11,17 @@ export type TextAreaProps = Omit<ComponentProps<"textarea">, "id"> & FieldBasePr
  * @example
  * <TextArea label="Message" name="message" rows={5} />
  */
-export function TextArea({ id, label, error, valid, className = "", ...props }: TextAreaProps) {
-  const field = useField({ id, error, valid });
+export function TextArea({
+  id,
+  label,
+  error,
+  valid,
+  validMessage = "Looks good!",
+  "aria-describedby": describedBy,
+  className = "",
+  ...props
+}: TextAreaProps) {
+  const field = useField({ id, error, valid, describedBy });
 
   return (
     <FieldShell
@@ -22,6 +31,8 @@ export function TextArea({ id, label, error, valid, className = "", ...props }: 
       errorId={field.errorId}
       isValid={field.isValid}
       validId={field.validId}
+      validMessage={validMessage}
+      disabled={props.disabled}
       multiline
     >
       <textarea

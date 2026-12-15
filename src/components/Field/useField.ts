@@ -8,8 +8,10 @@ export type FieldBaseProps = {
   id?: string;
   /** Error message. Shows in red and marks the field invalid. */
   error?: string;
-  /** Shows a checkmark and "Looks good!". Ignored while `error` is set. */
+  /** Shows a checkmark and `validMessage`. Ignored while `error` is set. */
   valid?: boolean;
+  /** Text shown under a valid field. Default: "Looks good!". */
+  validMessage?: string;
 };
 
 // Shared look of the input and the textarea.
@@ -17,8 +19,21 @@ export type FieldBaseProps = {
 const CONTROL_CLASS =
   "block w-full rounded-lg border bg-background py-3 pr-10 pl-4 text-body text-foreground transition-[border-color,box-shadow] duration-base ease-out placeholder:text-muted-foreground focus:border-coral-500 focus:ring-1 focus:ring-coral-500 focus:ring-inset focus:outline-none disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-disabled disabled:placeholder:text-disabled";
 
+/** Joins ids with spaces, skipping empty ones. Nothing left → undefined, so React drops the attribute. */
+function joinIds(...ids: (string | undefined)[]) {
+  return ids.filter(Boolean).join(" ") || undefined;
+}
+
 /** Shared logic for TextInput and TextArea: ids, ARIA attributes and state classes. */
-export function useField({ id, error, valid }: Pick<FieldBaseProps, "id" | "error" | "valid">) {
+export function useField({
+  id,
+  error,
+  valid,
+  describedBy,
+}: Pick<FieldBaseProps, "id" | "error" | "valid"> & {
+  /** The consumer's own `aria-describedby` ids, kept before the field's message id. */
+  describedBy?: string;
+}) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const errorId = `${inputId}-error`;
@@ -42,7 +57,7 @@ export function useField({ id, error, valid }: Pick<FieldBaseProps, "id" | "erro
     controlProps: {
       id: inputId,
       "aria-invalid": error ? true : undefined,
-      "aria-describedby": error ? errorId : isValid ? validId : undefined,
+      "aria-describedby": joinIds(describedBy, error ? errorId : isValid ? validId : undefined),
     },
     controlClass: `${CONTROL_CLASS} ${stateClass}`,
   };

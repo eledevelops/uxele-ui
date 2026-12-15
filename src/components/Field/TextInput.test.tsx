@@ -25,7 +25,7 @@ describe("TextInput", () => {
     const input = screen.getByLabelText("Email");
 
     expect(input).toHaveAttribute("aria-invalid", "true");
-    expect(input).toHaveAccessibleDescription("Please enter a valid email");
+    expect(input).toHaveAccessibleDescription("Error: Please enter a valid email");
   });
 
   test("valid describes the input and isn't invalid", () => {
@@ -42,6 +42,38 @@ describe("TextInput", () => {
     expect(input).toHaveAttribute("name", "email");
     expect(input).toHaveAttribute("type", "email");
     expect(input).toHaveAttribute("placeholder", "you@example.com");
+  });
+
+  test("shows a custom valid message as the description", () => {
+    render(<TextInput label="Email" valid validMessage="Email is available" />);
+    const input = screen.getByLabelText("Email");
+
+    expect(input).toHaveAccessibleDescription("Email is available");
+  });
+
+  test("dims the label when disabled", () => {
+    render(<TextInput label="Email" disabled />);
+
+    expect(screen.getByText("Email")).toHaveClass("text-disabled");
+  });
+
+  test("uses a passed id and keeps the label linked", () => {
+    render(<TextInput label="Email" id="email" />);
+    const input = screen.getByLabelText("Email");
+
+    expect(input).toHaveAttribute("id", "email");
+  });
+
+  test("keeps the consumer's aria-describedby next to the error", () => {
+    render(
+      <>
+        <TextInput label="Password" aria-describedby="pw-hint" error="Too short" />
+        <p id="pw-hint">At least 8 characters</p>
+      </>,
+    );
+    const input = screen.getByLabelText("Password");
+
+    expect(input).toHaveAccessibleDescription("At least 8 characters Error: Too short");
   });
 
   test("has no axe violations with default", async () => {
