@@ -135,3 +135,75 @@ Token names for task 003 (backport to uxeledev):
   - For Field: Claude Code shows each new pattern in a small code example first (`useId`, `aria-describedby`, testing an input with `userEvent.type`), then Ele writes the next one. OK?
 - **Windows High Contrast (forced colors):** the icon is a background color, so it can disappear in that mode. The fix is `forced-colors:bg-[CanvasText]` on Icon. Add it to 010 (accessibility pass) or do it now?
 **Next:** optional: a VoiceOver check on the Default story (the icon should be skipped). Then `sync` with the PM for the 005 Field brief.
+
+## 2026-12-15: Task 005
+**Done:** Field is built and tested, split into two components: `TextInput` and `TextArea`. 5 of 7 boxes are ticked. VoiceOver and "review fixed" are still open.
+- Ele wrote the first `Field.tsx`: `useId`, the linked label, `aria-invalid`, `aria-describedby`, the error/valid border ternary, "Looks good!" and the `FADE_IN` constant.
+- The split was Ele's call (instead of a type cast). Claude Code wrote it at Ele's request: "I will learn custom hooks later on".
+  - `useField.ts`: ids, ARIA attributes, state classes and the shared prop types.
+  - `FieldShell.tsx`: label, control, checkmark and messages. Not exported.
+  - `TextInput.tsx` and `TextArea.tsx`: thin components, each with its own native props type.
+- Claude Code also wrote:
+  - `field-valid.svg`: redrawn so the check is cut out of the circle and still shows as a CSS mask.
+  - Disabled styles.
+  - The `Examples/Form` story in `src/stories/Form.stories.tsx`.
+  - The `border-input` token in Figma and `theme.css`.
+- Ele wrote:
+  - The stories (moved into `TextInput.stories.tsx` and `TextArea.stories.tsx`).
+  - All tests: `TextInput.test.tsx` (8) and `TextArea.test.tsx` (3). There are 24 tests in total now.
+- Icon warm-up: `forced-colors:bg-[CanvasText]` (Ele).
+- `src/index.ts` exports `TextInput`, `TextArea` and their prop types.
+- Checks: typecheck, lint, tests and build are clean. The a11y addon shows 0 violations. `Examples/Form` shows "incomplete" for color contrast because of the gradient Button; it was checked by hand in 002.
+- Committed: `d323c4e` (feat) and `94fdc96` (docs).
+**Learned:**
+- **React:**
+  - `useId`
+  - `aria-invalid` and `aria-describedby` (WCAG 3.3.1)
+  - a template literal `className` with `${}`
+  - nested ternaries
+  - module-level constants vs values that use props (inside the component)
+  - `@starting-style` fade
+- **TypeScript:** why `ComponentProps<"input">` can't be spread onto a `<textarea>` (wrong `ref` and `onChange` types).
+- **Testing:**
+  - `render()` runs the real component in jsdom; a test passes only the props it checks. Ele's "aha".
+  - `getByLabelText` proves the label link
+  - `userEvent.setup()` / `await user.type` (async)
+  - `toHaveValue`
+  - `toHaveAttribute` with a string value
+  - `toHaveAccessibleDescription`
+  - `.not`
+  - `tagName`
+  - `container` only for axe
+  - `npm test -- TextInput`
+  - reading lint warnings
+- **Hard:**
+  - `test("name"), () => {}` — the paren closed too early, 3 times, once on `describe`. The formatter then wraps it in `( )`. Vitest counts it as "todo" and the `expect`s never run. Ele found the last one himself from a hint.
+  - Template literal slips: leftover `"` and `{}` without `$`.
+  - Moved the wrong line out of the component (`validId` instead of `FADE_IN`).
+  - An example that used a label confused the label test.
+- **Feedback:** when Ele asks a question, he wants a hint that answers only that question, not the finished code.
+**Decisions:**
+- Field is split into `TextInput` + `TextArea`, sharing `useField` and `FieldShell`. No `multiline` prop.
+- An error wins over valid. A consumer's `className` is merged, not replaced.
+- Disabled: `bg-muted`, `text-disabled`, a disabled placeholder, `cursor-not-allowed`, and the soft `border-border`.
+- New `color/border-input` token (Light neutral/500, Dark neutral/600) in Figma and code. It's used by the Default and Filled variants. No neutral/450.
+- Multi-component demos live in `src/stories/` under `Examples/`.
+**Blockers:** none.
+**Questions for PM:**
+- **The brief's API changed.**
+  - Field is now `TextInput` + `TextArea`, and `multiline` is gone.
+  - The roadmap and future briefs should use the new names.
+  - The box "written by Ele" is ticked, but the final component files were written by Claude Code at Ele's request.
+- **Custom hooks practice.** Ele skipped writing `useField` himself and wants to learn custom hooks later. 009 (Hooks) fits.
+- **uxeledev backport.**
+  - The live site's contact form has the same dark-border problem (1.14:1).
+  - The library `theme.css` now has `--border-color-input`, so it no longer matches uxeledev's. This goes against the 2026-12-10 "keep identical" decision.
+  - Plan a small backport task?
+- **Review items** (not fixed, Ele hasn't decided yet):
+  - A consumer's `aria-describedby` replaces the error link. Merge the ids.
+  - An error that appears while typing isn't announced. A live region would fix it (010).
+  - No test for the `id` prop.
+  - "Looks good!" is hard-coded. Add a `validMessage` prop?
+  - `className` conflicts → `tailwind-merge`? This is a library-wide decision.
+- **Figma Disabled variant.** Ele said Figma's disabled and placeholder colors differ. Code copies Button's disabled look, and Figma wasn't read for it. Compare them.
+**Next:** Ele does the VoiceOver check on TextInput → With Error. It should read the label, then "invalid data", then the error. Then decide the review items (fix now, or let the PM plan them). Then `sync` with the PM for 006.

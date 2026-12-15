@@ -31,6 +31,7 @@ If something in a brief seems wrong or a better approach exists, don't change th
   - Lead with the one idea that matters. Stop there.
   - Give a longer explanation only when Ele asks for it.
   - **Teaching new patterns:** show a small code example first (not the real component), then Ele writes the real one. One requirement per message.
+  - **When Ele asks a question:** give a hint that answers only that question, not the finished code.
   - Code to paste: give the finished block, ready to paste, and say exactly where it goes. Never an "old → new" swap list.
 - Ask before guessing what Ele wants. Commit only when Ele says so.
 

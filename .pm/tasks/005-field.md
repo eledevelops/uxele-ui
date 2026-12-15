@@ -1,4 +1,4 @@
-# 005 Field (Ele builds it, with pattern examples)
+# 005 Field → TextInput + TextArea (Ele builds it, with pattern examples)
 
 **Goal:** a form field: label, input or textarea, and an error or success message. Ported from `../uxeledev/src/components/Field.jsx`.
 **Who does what:** Ele writes the code.
@@ -62,11 +62,30 @@
 - Extra props reach the input.
 - No axe violations: default, error, valid.
 
+
+## Finish (added by PM, 2026-12-15)
+The Field is now `TextInput` + `TextArea` (see LOG 2026-12-15). Remaining work, one item per message:
+1. **VoiceOver** on TextInput → With Error: label, then "invalid data", then the error.
+2. **Merge `aria-describedby`:** a consumer's own `aria-describedby` must be kept AND the error/valid message id added (space-separated). Today the consumer's value replaces it.
+3. **Test the `id` prop:** a passed `id` lands on the input, and the label still points at it.
+4. **`validMessage` prop:** optional, default `"Looks good!"`. Add a test.
+5. **Disabled label:** `text-disabled` when the field is disabled. Figma's Disabled variant dims the label; the code doesn't yet. (Figma checked by PM: background, border and placeholder already match.)
+6. **Backport to uxele.dev:** copy `src/styles/theme.css` to `../uxeledev/src/theme.css` (adds `--border-color-input`). Check the contact form's border in dark mode on the site. Commit/push only if Ele says so (pushing deploys).
+
+Who writes: Ele, with a small pattern example first where a pattern is new (merging ids, `cp`). When Ele asks a question, answer only that question with a hint, not the finished code.
+
+Moved out of this task:
+- Live region for errors that appear while typing → 010
+- Writing a custom hook himself → 009
+- `className` conflicts → 006 (tailwind-merge)
+
 ## Acceptance
 - [x] Icon has the forced-colors fix
-- [ ] `Field.tsx`, `Field.stories.tsx`, `Field.test.tsx` written by Ele; exported from `src/index.ts`
-- [ ] Stories work in light and dark; a11y addon shows 0 violations
-- [ ] VoiceOver reads the label, and the error message after it
-- [ ] All tests pass; build, typecheck and lint pass
+- [x] `Field.tsx`, `Field.stories.tsx`, `Field.test.tsx` written by Ele; exported from `src/index.ts`
+- [x] Stories work in light and dark; a11y addon shows 0 violations
+- [x] VoiceOver reads the label, and the error message after it
+- [x] All tests pass; build, typecheck and lint pass
+- [x] Finish items 2–5 done, with tests
+- [ ] theme.css copied to uxeledev; live contact form border checked (pushed only if Ele says yes)
 - [ ] Claude Code's review done; Ele fixed what it found
-- [ ] Committed (if Ele says yes)
+- [x] Committed (if Ele says yes)
