@@ -9,3 +9,5 @@ export { TextArea } from "./components/Field/TextArea";
 export type { TextAreaProps } from "./components/Field/TextArea";
 export { ThemeToggle } from "./components/ThemeToggle/ThemeToggle";
 export type { ThemeToggleProps } from "./components/ThemeToggle/ThemeToggle";
+export { Dialog } from "./components/Dialog/Dialog";
+export type { DialogProps } from "./components/Dialog/Dialog";
