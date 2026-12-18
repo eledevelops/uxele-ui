@@ -56,9 +56,9 @@
 - jsdom has no `element.animate`. Hint: guard it or mock it in the test setup.
 
 ## Acceptance
-- [ ] Warm-up: `useField` and `FieldShell` use `cn`; VS Code setting committed
-- [ ] `ThemeToggle.tsx`, `.stories.tsx`, `.test.tsx` written by Ele; exported from `src/index.ts`
-- [ ] Glow works with `element.animate()`; skipped with reduced motion; no GSAP dependency
-- [ ] VoiceOver: "Dark mode, toggle button", and the selected state changes on click
+- [x] Warm-up: `useField` and `FieldShell` use `cn`; VS Code setting committed
+- [x] `ThemeToggle.tsx`, `.stories.tsx`, `.test.tsx` written by Ele; exported from `src/index.ts`
+- [x] Glow works with `element.animate()`; skipped with reduced motion; no GSAP dependency
+- [x] VoiceOver: "Dark mode, toggle button", and the selected state changes on click
 - [ ] All tests pass; build, typecheck and lint pass; a11y addon 0 violations
-- [ ] Committed (if Ele says yes)
+- [x] Committed (if Ele says yes)

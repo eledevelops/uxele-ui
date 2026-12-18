@@ -287,3 +287,14 @@ Token names for task 003 (backport to uxeledev):
 - **VS Code auto-import.** It suggests tailwind-merge's `src/` paths. A workspace setting (`typescript.preferences.autoImportFileExcludePatterns`) would fix it. Offered; Ele hasn't decided.
 - **Leftovers.** `useField` (`controlClass`) and `FieldShell` (label, checkmark) still join classes with template literals. There's no conflict today; switch them to `cn` for consistency?
 **Next:** `sync` with the PM for 007 ThemeToggle.
+
+## 2026-12-17: Task 007
+**Done:** `ThemeToggle` (component, story, 6 tests) written by Ele: controlled API (`isDark`, `onToggle`, `className` via `cn`), stacked moon/sun crossfade with `dark:` opacity, coral glow with `useRef` + `element.animate()` skipped under reduced motion, `aria-pressed` with fixed label "Dark mode". Exported from `src/index.ts`. Claude Code copied `moon.svg`/`sun.svg`, added the jsdom fakes (`matchMedia`, `animate`) to `src/test/setup.ts`, and did the VS Code setting warm-up. Ele did the `cn` warm-up. 3 commits; 41 tests, typecheck, lint, build pass. VoiceOver passed ("selected" only in dark).
+**Learned:** controlled components (value down, function up); JSX syntax (`{}` vs quotes, passing vs calling a function, `onClick` on a component is just a prop); why `onToggle` beats passing a setter; how `dark:` works (`@custom-variant` + class on `<html>`); `useRef` for DOM access; Web Animations API; Rules of Hooks; `vi.fn()` + `toHaveBeenCalledOnce()`; `toHaveAccessibleName`; `export` vs `export type`. Hard: JSX syntax and naming, writing parts of a file before seeing the whole shape, string typos TS can't catch (`prefers-reduced-motion`, `ease-out`), a matcher without `()` passing silently.
+**Decisions:** jsdom fakes in `setup.ts`; story wrapper toggles `<html>` class in the click handler.
+**Blockers:** none.
+**Questions for PM:**
+- Teaching format change: Ele does better when shown the whole file as a skeleton first, then filling one part at a time. Short answers to questions. Worth reflecting in future briefs.
+- The a11y addon panel wasn't checked in Storybook (axe test passes). Box left unticked.
+- Optional follow-ups: a reduced-motion test (fake `matches: true`, expect no `animate`); the story starts at `false` even if the toolbar theme is dark.
+**Next:** Ele checks the Storybook a11y panel for ThemeToggle and ticks the last box, then `sync` with the PM for the next task.

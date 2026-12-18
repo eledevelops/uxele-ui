@@ -58,3 +58,5 @@ Append-only. Format: date, decision, why. Either agent can add entries.
 - 2026-12-15: The `cn` font-size list stays hand-copied for now; generating it joins the Style Dictionary item (Later). Rule until then: a new text style goes in `theme.css` AND `cn.ts`.
 - 2026-12-15: VS Code auto-import fix (workspace setting) and the `cn` leftovers in `useField`/`FieldShell` go in as 007's warm-up.
 - 2026-12-15: ThemeToggle in the library: controlled (`isDark` + `onToggle`), no GSAP (Web Animations API), `aria-pressed` with a fixed label. The theme store becomes `useTheme` in 010.
+- 2026-12-17: jsdom fakes live in `src/test/setup.ts` for every test: `window.matchMedia` answers "no match" (motion allowed), `Element.prototype.animate` is an empty `vi.fn()`. Why: jsdom has neither, and any click on ThemeToggle would crash.
+- 2026-12-17: The ThemeToggle story's wrapper keeps `dark` in `useState` and toggles the `dark` class on `<html>` in the click handler, not during render. Why: icons follow the `dark:` class, and rendering must not touch `document`.
