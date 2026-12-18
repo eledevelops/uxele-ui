@@ -21,4 +21,9 @@ describe("cn", () => {
   test("falsy values are skipped", () => {
     expect(cn("px-4", false, undefined, null, "py-2")).toBe("px-4 py-2");
   });
+
+  test("custom max-width sizes - keep last", () => {
+    expect(cn("max-w-modal", "max-w-none")).toBe("max-w-none");
+    expect(cn("max-w-modal", "max-w-case-frame")).toBe("max-w-case-frame");
+  });
 });

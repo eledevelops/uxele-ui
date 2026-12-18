@@ -20,6 +20,8 @@ const twMerge = extendTailwindMerge({
         "aside",
       ],
       spacing: ["half"],
+      // --container-* in theme.css (max-w-modal, max-w-case-frame, ...)
+      container: ["navbar", "intro", "case-study", "case-frame", "modal", "card-fan", "flyout"],
     },
     classGroups: {
       duration: [{ duration: ["fast", "base", "slow"] }],
