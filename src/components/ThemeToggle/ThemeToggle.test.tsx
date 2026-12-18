@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { ThemeToggle } from "./ThemeToggle";
 import { axe } from "vitest-axe";
 
@@ -34,5 +34,26 @@ describe("ThemeToggle", () => {
   test("it has no violations", async () => {
     const { container } = render(<ThemeToggle isDark onToggle={() => {}} />);
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  describe("glow", () => {
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    test("plays on click", async () => {
+      const animate = vi.spyOn(Element.prototype, "animate");
+      render(<ThemeToggle isDark={false} onToggle={() => {}} />);
+      await userEvent.click(screen.getByRole("button"));
+      expect(animate).toHaveBeenCalledOnce();
+    });
+
+    test("is skipped with reduced motion", async () => {
+      vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true } as MediaQueryList);
+      const animate = vi.spyOn(Element.prototype, "animate");
+      render(<ThemeToggle isDark={false} onToggle={() => {}} />);
+      await userEvent.click(screen.getByRole("button"));
+      expect(animate).not.toHaveBeenCalled();
+    });
   });
 });
