@@ -7,3 +7,5 @@ export { TextInput } from "./components/Field/TextInput";
 export type { TextInputProps } from "./components/Field/TextInput";
 export { TextArea } from "./components/Field/TextArea";
 export type { TextAreaProps } from "./components/Field/TextArea";
+export { ThemeToggle } from "./components/ThemeToggle/ThemeToggle";
+export type { ThemeToggleProps } from "./components/ThemeToggle/ThemeToggle";
