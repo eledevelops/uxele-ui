@@ -4,7 +4,7 @@ Owner: PM (claude.ai chat). Claude Code reads this but doesn't edit it.
 
 **Goal:** a React + TypeScript component library from the uxele.dev design system, accessible, tested, documented in Storybook, published to npm and used by uxele.dev. It ends as a portfolio case study (Problem → How it works → What I learned).
 
-**Status:** M1 in progress. 006 `cn()` done (2026-12-15). Next: 007 ThemeToggle.
+**Status:** M1 done except one 007 check (in 008 warm-up). Next: 008 Dialog.
 
 ## M0 Setup
 - [x] 001 Scaffold: Vite library mode, TypeScript, Tailwind tokens, Storybook, Vitest + axe, git
@@ -15,7 +15,7 @@ Owner: PM (claude.ai chat). Claude Code reads this but doesn't edit it.
 - [x] 004 Icon: Ele builds it himself
 - [x] 005 Field → `TextInput` + `TextArea` (label, error and valid states, aria-describedby)
 - [x] 006 `cn()` helper with tailwind-merge, configured for the custom token names; used by every component
-- [ ] 007 ThemeToggle
+- [x] 007 ThemeToggle
 
 ## M2 Harder components
 - [ ] 008 Dialog: modal with focus trap, Escape, scroll lock, frosted backdrop (from CaseStudy / ContactModal)

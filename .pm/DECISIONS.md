@@ -60,3 +60,6 @@ Append-only. Format: date, decision, why. Either agent can add entries.
 - 2026-12-15: ThemeToggle in the library: controlled (`isDark` + `onToggle`), no GSAP (Web Animations API), `aria-pressed` with a fixed label. The theme store becomes `useTheme` in 010.
 - 2026-12-17: jsdom fakes live in `src/test/setup.ts` for every test: `window.matchMedia` answers "no match" (motion allowed), `Element.prototype.animate` is an empty `vi.fn()`. Why: jsdom has neither, and any click on ThemeToggle would crash.
 - 2026-12-17: The ThemeToggle story's wrapper keeps `dark` in `useState` and toggles the `dark` class on `<html>` in the click handler, not during render. Why: icons follow the `dark:` class, and rendering must not touch `document`.
+- 2026-12-18: Teaching format adds "skeleton first": the whole file's shape before filling parts (LOG 2026-12-17). Added to AGENTS.md.
+- 2026-12-18: Dialog uses the native `<dialog>` + `showModal()`, like uxeledev. Why: the browser handles the focus trap, Escape and the top layer, so no extra library.
+- 2026-12-18: **Speed mode.** Claude Code writes the code and teaches while building; Ele writes only when he wants practice. Why: Ele needs to finish the project soon. Replaces the earlier "Ele builds it" rule.

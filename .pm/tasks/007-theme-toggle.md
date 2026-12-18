@@ -60,5 +60,5 @@
 - [x] `ThemeToggle.tsx`, `.stories.tsx`, `.test.tsx` written by Ele; exported from `src/index.ts`
 - [x] Glow works with `element.animate()`; skipped with reduced motion; no GSAP dependency
 - [x] VoiceOver: "Dark mode, toggle button", and the selected state changes on click
-- [ ] All tests pass; build, typecheck and lint pass; a11y addon 0 violations
+- [x] All tests pass; build, typecheck and lint pass; a11y addon 0 violations
 - [x] Committed (if Ele says yes)

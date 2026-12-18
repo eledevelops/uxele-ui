@@ -298,3 +298,5 @@ Token names for task 003 (backport to uxeledev):
 - The a11y addon panel wasn't checked in Storybook (axe test passes). Box left unticked.
 - Optional follow-ups: a reduced-motion test (fake `matches: true`, expect no `animate`); the story starts at `false` even if the toolbar theme is dark.
 **Next:** Ele checks the Storybook a11y panel for ThemeToggle and ticks the last box, then `sync` with the PM for the next task.
+
+**Update 2026-12-18:** Ele checked the Storybook a11y panel: 0 violations. All 007 boxes ticked. Next: `sync` with the PM.
