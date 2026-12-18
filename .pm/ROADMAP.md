@@ -4,7 +4,7 @@ Owner: PM (claude.ai chat). Claude Code reads this but doesn't edit it.
 
 **Goal:** a React + TypeScript component library from the uxele.dev design system, accessible, tested, documented in Storybook, published to npm and used by uxele.dev. It ends as a portfolio case study (Problem → How it works → What I learned).
 
-**Status:** M1 in progress. 005 TextInput + TextArea done and live (2026-12-15). Next: 006 `cn()` with tailwind-merge.
+**Status:** M1 in progress. 006 `cn()` done (2026-12-15). Next: 007 ThemeToggle.
 
 ## M0 Setup
 - [x] 001 Scaffold: Vite library mode, TypeScript, Tailwind tokens, Storybook, Vitest + axe, git
@@ -14,13 +14,13 @@ Owner: PM (claude.ai chat). Claude Code reads this but doesn't edit it.
 - [x] 003 Backport the contrast fixes to uxeledev (live site): Button label, dark status colors
 - [x] 004 Icon: Ele builds it himself
 - [x] 005 Field → `TextInput` + `TextArea` (label, error and valid states, aria-describedby)
-- [ ] 006 `cn()` helper with tailwind-merge, configured for the custom token names; used by every component
+- [x] 006 `cn()` helper with tailwind-merge, configured for the custom token names; used by every component
 - [ ] 007 ThemeToggle
 
 ## M2 Harder components
 - [ ] 008 Dialog: modal with focus trap, Escape, scroll lock, frosted backdrop (from CaseStudy / ContactModal)
 - [ ] 009 Flyout / Tooltip
-- [ ] 010 Hooks: usePrefersReducedMotion and others worth sharing. Ele writes a custom hook himself here (he skipped `useField` in 005)
+- [ ] 010 Hooks: `useTheme` (localStorage + `dark` class + `useSyncExternalStore`, from uxeledev Navbar), usePrefersReducedMotion and others worth sharing. Ele writes a custom hook himself here (he skipped `useField` in 005)
 
 ## M3 Quality
 - [ ] 011 Accessibility pass: live regions for errors that appear while typing (Field); axe in every test, keyboard and VoiceOver check per component, notes in the docs
@@ -39,4 +39,4 @@ Owner: PM (claude.ai chat). Claude Code reads this but doesn't edit it.
 ## Later (not planned yet)
 - Storybook Docs pages in dark mode (single stories already switch). Fold into 012 Docs.
 - Button animations (Ele wants "awesome" motion on hover, press and loading)
-- Figma variables → tokens pipeline (Style Dictionary) instead of copying theme.css
+- Figma variables → tokens pipeline (Style Dictionary) instead of copying theme.css. Also generate the `cn` font-size list from it (today it's copied by hand from theme.css)

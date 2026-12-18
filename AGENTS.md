@@ -44,6 +44,9 @@ If something in a brief seems wrong or a better approach exists, don't change th
 - Reduced motion: with `prefers-reduced-motion: reduce`, nothing animates; content shows in its final state.
 - Rendering must not touch the browser (consumers like uxeledev prerender in Node). Read `window`/`document` only in effects or handlers.
 
+## Rules learned
+- A new text style goes in `src/styles/theme.css` AND in the font-size list in `src/lib/cn.ts`.
+
 ## Accessibility is a feature here
 
 Every component must: work with the keyboard only, have visible focus, have correct roles, names and states, pass axe in its tests, and get a VoiceOver check by Ele before it's marked done. Ele is learning this, so explain the why (WCAG 2.1 AA criterion, ARIA pattern) the first time it comes up.

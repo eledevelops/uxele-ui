@@ -55,3 +55,6 @@ Append-only. Format: date, decision, why. Either agent can add entries.
 - 2026-12-15: `tailwind-merge` is a runtime `dependency` and stays external in the Vite library build. Why: apps install it once instead of getting a bundled copy (`dist/index.js` stays ~7 kB).
 - 2026-12-15: The `cn` config (`extendTailwindMerge`) adds only what default tailwind-merge gets wrong: the 14 custom font sizes (`theme.text`), the `half` spacing step and the `duration-fast/base/slow` utilities. Why: tested first; without the sizes, `text-meta-bold text-on-button` dropped the size. Colors, shadows and radii already merge correctly.
 - 2026-12-15: The Disabled Button shows its 1px `border-ring` stroke. `cn` lets it win over `border-transparent`, which used to win by CSS order. Why: matches Figma's Disabled Button (Solid and Gradient).
+- 2026-12-15: The `cn` font-size list stays hand-copied for now; generating it joins the Style Dictionary item (Later). Rule until then: a new text style goes in `theme.css` AND `cn.ts`.
+- 2026-12-15: VS Code auto-import fix (workspace setting) and the `cn` leftovers in `useField`/`FieldShell` go in as 007's warm-up.
+- 2026-12-15: ThemeToggle in the library: controlled (`isDark` + `onToggle`), no GSAP (Web Animations API), `aria-pressed` with a fixed label. The theme store becomes `useTheme` in 010.
