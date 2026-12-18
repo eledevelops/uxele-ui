@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { cn } from "../../lib/cn";
 
 /** Props shared by TextInput and TextArea. */
 export type FieldBaseProps = {
@@ -59,6 +60,6 @@ export function useField({
       "aria-invalid": error ? true : undefined,
       "aria-describedby": joinIds(describedBy, error ? errorId : isValid ? validId : undefined),
     },
-    controlClass: `${CONTROL_CLASS} ${stateClass}`,
+    controlClass: cn([CONTROL_CLASS, stateClass]),
   };
 }
