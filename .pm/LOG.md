@@ -300,3 +300,19 @@ Token names for task 003 (backport to uxeledev):
 **Next:** Ele checks the Storybook a11y panel for ThemeToggle and ticks the last box, then `sync` with the PM for the next task.
 
 **Update 2026-12-18:** Ele checked the Storybook a11y panel: 0 violations. All 007 boxes ticked. Next: `sync` with the PM.
+
+## 2026-12-18: Task 008
+**Done:** (speed mode, Claude Code wrote the code, Ele reviewed and asked questions)
+- Warm-up: ThemeToggle glow tests ("plays on click", "skipped with reduced motion"); story starts from the Storybook toolbar theme (`globals.theme` + `key`).
+- `Dialog` (`src/components/Dialog/`): native `<dialog>` + `showModal()`/`close()` from an effect on `open`; Escape and backdrop click close it (`closeOnBackdrop`, default true); title names it via `useId` + `aria-labelledby`; X button with `closeLabel` (default "Close"); `size` `md`/`lg`; uxeledev's frosted backdrop, fade + rise. Copied `close.svg`. Stories: Default, WithForm, Large. 10 tests. Exported.
+- `setup.ts`: fakes for `showModal`/`close`.
+- Bug found by the tests and fixed: `cn` didn't know the custom `max-w-*` sizes, so overrides failed. Added to `cn.ts` + a `cn` test.
+- 54 tests, typecheck, lint, build pass. Ele checked: stories, keyboard (focus in, trapped, returns), Escape, VoiceOver (title read, close label), a11y panel 0 in light and dark. 3 commits.
+**Learned:** `vi.spyOn` + `mockReturnValue` + `restoreAllMocks`; `Element.prototype`; `as` casts; `setup.ts`'s role; Storybook `globals` and React `key` to reset state; `useEffect` with a dependency; `ReactNode` and `children`; refs (the "sticky note"); `event.target` vs `event.currentTarget` (the dialog covers the whole screen, so a backdrop click lands on it); `open:`/`starting:` variants; `{...props}` spread and Fragments; `fireEvent`; a checklist for what to test. Hard: refs and `target`/`currentTarget` needed a few different explanations; story-only code (`globals`, `args`) vs component code.
+**Decisions:** `cn` container sizes (+ rule); `closeLabel` prop; one exit path through native `close`; dialog fakes in `setup.ts`.
+**Blockers:** none.
+**Questions for PM:**
+- Rule learned for AGENTS.md: a new `--container-*` token goes in `theme.css` AND `cn.ts` (same as text styles).
+- WithForm story uses `closeOnBackdrop: false`, but uxeledev's contact form does close on backdrop (typed text survives, since the dialog stays mounted). Ele chose to keep the story as is; fine?
+- Deferred to 015 (uxeledev switch): `title` as ReactNode (ContactModal's gradient title + subtitle), the white ring behind the X on phones for the case study.
+**Next:** `sync` with the PM for 009 Flyout / Tooltip.

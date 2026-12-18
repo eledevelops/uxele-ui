@@ -19,21 +19,38 @@ You never talk to the PM directly. You communicate through files:
 
 If something in a brief seems wrong or a better approach exists, don't change the brief: tell Ele, and put it under "Questions for PM" in the log.
 
-## How we work (same as uxeledev)
+## How we work: speed mode (since 2026-12-18)
 
-- **One step per message, explained in detail:** where (exact file and line, how to create new files or folders), the full code, "Why" (tables for props, classes and attributes, short bullets for concepts, every new React or TypeScript concept explained the first time), and "How to check".
-- **Then ask: "Do you want to code this, or should I build it?"** Ele decides each time. Usually Ele has you write setup, config and boilerplate, and writes new React/TS concepts himself, but always ask. Don't edit project files until Ele answers.
-- **When building, write exactly the explained code.** No extra patterns unless they were explained first; suggest improvements separately.
-- **Review** Ele's code after each step: what works, what to fix and why. At the end of each task: what a senior dev would change.
+Ele needs to finish this project soon. **You build, and you teach while you build.**
+
+- **Start every task with a roadmap.** Before any code:
+  - Say how many steps the task has
+  - List them as a numbered checklist (one short line each)
+  - Then start with step 1
+- **One step per message. Never code the whole task at once.** Each step message has:
+  - The progress checklist (done steps ticked, current step marked)
+  - The code for this step only, and where it goes
+  - **Purpose:** what this code does and why, in 1–3 bullets
+  - How to check it
+- **Then wait** for Ele to say "next" (or ask a question) before the next step.
+- **You write the code.** Don't ask "who codes this?" each step.
+- **Ele may say "let me write this"** to practice a part. Then switch to the teaching style below for that part only.
+- **Stop and ask only for real decisions:** design choices, anything that changes the API, anything Figma doesn't answer. Not for routine steps.
+- **Review your own work** at the end of each task: what a senior dev would change.
+- **Commit and push only when Ele says so.** Ele also does the checks a tool can't: VoiceOver, and how it looks.
+
+### Writing style (always)
 - **Write for scanning, not reading.** Ele finds long sentences hard to follow.
   - Any list of 3+ items → one bullet each. Never string items together in a sentence.
   - Short sentences. One idea per line.
   - Lead with the one idea that matters. Stop there.
   - Give a longer explanation only when Ele asks for it.
-  - **Teaching new patterns:** show a small code example first (not the real component), then Ele writes the real one. One requirement per message.
-  - **When Ele asks a question:** give a hint that answers only that question, not the finished code.
-  - Code to paste: give the finished block, ready to paste, and say exactly where it goes. Never an "old → new" swap list.
-- Ask before guessing what Ele wants. Commit only when Ele says so.
+- **When Ele asks a question:** a short answer to that question only.
+
+### When Ele chooses to write a part himself
+- **Skeleton first:** show the whole file's shape, then fill one part per message.
+- **New patterns:** a small code example first (not the real component), then Ele writes the real one.
+- Code to paste: give the finished block, ready to paste, and say exactly where it goes. Never an "old → new" swap list.
 
 ## Stack
 

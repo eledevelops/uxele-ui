@@ -53,10 +53,10 @@
 - No axe violations when open.
 
 ## Acceptance
-- [ ] Warm-up done; 007's last box ticked
-- [ ] `Dialog.tsx`, `.stories.tsx`, `.test.tsx`; exported from `src/index.ts`; Ele got the short concept notes
-- [ ] Keyboard: Tab stays inside, Escape closes, focus returns to the trigger
-- [ ] VoiceOver: reads the dialog's title when it opens
-- [ ] Stories work in light and dark; a11y addon 0 violations
-- [ ] All tests pass; build, typecheck and lint pass
-- [ ] Committed (if Ele says yes)
+- [x] Warm-up done; 007's last box ticked
+- [x] `Dialog.tsx`, `.stories.tsx`, `.test.tsx`; exported from `src/index.ts`; Ele got the short concept notes
+- [x] Keyboard: Tab stays inside, Escape closes, focus returns to the trigger
+- [x] VoiceOver: reads the dialog's title when it opens
+- [x] Stories work in light and dark; a11y addon 0 violations
+- [x] All tests pass; build, typecheck and lint pass
+- [x] Committed (if Ele says yes)

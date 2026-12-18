@@ -63,3 +63,7 @@ Append-only. Format: date, decision, why. Either agent can add entries.
 - 2026-12-18: Teaching format adds "skeleton first": the whole file's shape before filling parts (LOG 2026-12-17). Added to AGENTS.md.
 - 2026-12-18: Dialog uses the native `<dialog>` + `showModal()`, like uxeledev. Why: the browser handles the focus trap, Escape and the top layer, so no extra library.
 - 2026-12-18: **Speed mode.** Claude Code writes the code and teaches while building; Ele writes only when he wants practice. Why: Ele needs to finish the project soon. Replaces the earlier "Ele builds it" rule.
+- 2026-12-18: `cn` knows the 7 `--container-*` sizes (`max-w-modal`, `max-w-case-frame`, ...). Why: the Dialog className-override test showed `max-w-none` couldn't replace `max-w-modal`. Rule: a new `--container-*` token goes in `theme.css` AND `cn.ts`, like text styles.
+- 2026-12-18: Dialog's close (X) button name is a prop, `closeLabel` (default "Close"). Why: uxeledev names it per dialog ("Close contact form", "Close case study").
+- 2026-12-18: Every Dialog exit (X, backdrop, Escape) calls the native `close()`, and `onClose` runs only from the `close` event. Why: one exit path; `onClose` also fires when the parent sets `open` to false, which is harmless.
+- 2026-12-18: jsdom fakes for `HTMLDialogElement.showModal`/`close` live in `src/test/setup.ts` and copy the browser (set `open`, fire `close` only if it was open).
