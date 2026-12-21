@@ -67,3 +67,6 @@ Append-only. Format: date, decision, why. Either agent can add entries.
 - 2026-12-18: Dialog's close (X) button name is a prop, `closeLabel` (default "Close"). Why: uxeledev names it per dialog ("Close contact form", "Close case study").
 - 2026-12-18: Every Dialog exit (X, backdrop, Escape) calls the native `close()`, and `onClose` runs only from the `close` event. Why: one exit path; `onClose` also fires when the parent sets `open` to false, which is harmless.
 - 2026-12-18: jsdom fakes for `HTMLDialogElement.showModal`/`close` live in `src/test/setup.ts` and copy the browser (set `open`, fire `close` only if it was open).
+- 2026-12-18: Dialog WithForm story keeps `closeOnBackdrop: false` (Ele's call); uxeledev's contact form still closes on backdrop. Dialog ReactNode title and the phone X ring wait for 015.
+- 2026-12-18: Flyout becomes `Tooltip` in the library, fixed for WCAG 1.4.13 (hoverable, dismissible, announced).
+- 2026-12-21: Tooltip's child is the trigger: it must be one focusable element, and Tooltip adds `aria-describedby`/`aria-labelledby` to it with `cloneElement`. A plain icon gets `tabIndex={0}` from the caller. Why: one mode, no extra tab stop on Buttons, same as MUI. Found: uxeledev's Skills `<img>` icons are not focusable, so keyboard users never saw the Flyout.

@@ -62,7 +62,7 @@ Ele needs to finish this project soon. **You build, and you teach while you buil
 - Rendering must not touch the browser (consumers like uxeledev prerender in Node). Read `window`/`document` only in effects or handlers.
 
 ## Rules learned
-- A new text style goes in `src/styles/theme.css` AND in the font-size list in `src/lib/cn.ts`.
+- A new text style or `--container-*` size goes in `src/styles/theme.css` AND in `src/lib/cn.ts`.
 
 ## Accessibility is a feature here
 

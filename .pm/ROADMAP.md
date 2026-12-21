@@ -4,7 +4,7 @@ Owner: PM (claude.ai chat). Claude Code reads this but doesn't edit it.
 
 **Goal:** a React + TypeScript component library from the uxele.dev design system, accessible, tested, documented in Storybook, published to npm and used by uxele.dev. It ends as a portfolio case study (Problem → How it works → What I learned).
 
-**Status:** M1 done except one 007 check (in 008 warm-up). Next: 008 Dialog.
+**Status:** M2 in progress (speed mode). 008 Dialog done (2026-12-18). Next: 009 Tooltip.
 
 ## M0 Setup
 - [x] 001 Scaffold: Vite library mode, TypeScript, Tailwind tokens, Storybook, Vitest + axe, git
@@ -18,8 +18,8 @@ Owner: PM (claude.ai chat). Claude Code reads this but doesn't edit it.
 - [x] 007 ThemeToggle
 
 ## M2 Harder components
-- [ ] 008 Dialog: modal with focus trap, Escape, scroll lock, frosted backdrop (from CaseStudy / ContactModal)
-- [ ] 009 Flyout / Tooltip
+- [x] 008 Dialog: modal with focus trap, Escape, scroll lock, frosted backdrop (from CaseStudy / ContactModal)
+- [ ] 009 Tooltip (from uxeledev Flyout, with WCAG 1.4.13 fixes)
 - [ ] 010 Hooks: `useTheme` (localStorage + `dark` class + `useSyncExternalStore`, from uxeledev Navbar), usePrefersReducedMotion and others worth sharing. Ele writes a custom hook himself here (he skipped `useField` in 005)
 
 ## M3 Quality
@@ -30,6 +30,7 @@ Owner: PM (claude.ai chat). Claude Code reads this but doesn't edit it.
 - [ ] 013 Publish `@uxele/ui` to npm (check the scope is free), versioning with changesets
 - [ ] 014 Deploy Storybook (Cloudflare, e.g. ui.uxele.dev)
 - [ ] 015 Switch uxeledev to the package
+  - Also: Dialog `title` as ReactNode (ContactModal gradient title + subtitle), and the ring behind the case study X on phones
   - Also: prerender 404 so it uses the real Button (no hand-copied classes)
   - Also: move website-only tokens (`--texture-ink`, body texture blocks) out of the library `theme.css`
 
