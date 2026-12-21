@@ -11,3 +11,5 @@ export { ThemeToggle } from "./components/ThemeToggle/ThemeToggle";
 export type { ThemeToggleProps } from "./components/ThemeToggle/ThemeToggle";
 export { Dialog } from "./components/Dialog/Dialog";
 export type { DialogProps } from "./components/Dialog/Dialog";
+export { Tooltip } from "./components/Tooltip/Tooltip";
+export type { TooltipProps } from "./components/Tooltip/Tooltip";
